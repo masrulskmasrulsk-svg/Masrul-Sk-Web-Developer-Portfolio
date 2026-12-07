@@ -1,367 +1,217 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Masrul Sk | Web Developer</title>
-
+<meta name="description" content="Masrul SK - Web Designer and Developer. Explore responsive website design projects and contact for web design services.">
+<title>Masrul SK | Web Designer & Developer</title>
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
- scroll-behavior:smooth;
+:root{
+  --bg:#080b16;--panel:#101729;--panel2:#141e33;--text:#f4f7ff;
+  --muted:#aab5ca;--accent:#8b5cf6;--accent2:#22d3ee;--line:rgba(148,163,184,.18);
 }
-body{
- font-family:Arial,sans-serif;
- background:#080817;
- color:white;
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,90%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,11,22,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-size:1.35rem;font-weight:900;letter-spacing:.5px}
+.logo span{color:var(--accent2)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:.93rem;color:var(--muted);transition:.2s}
+nav a:hover{color:var(--accent2)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 12px;border-radius:9px;font-size:1.1rem}
+.hero{padding:100px 0 88px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:var(--accent);filter:blur(170px);opacity:.2;right:-100px;top:-150px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:60px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#b9f5ff;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.25);padding:7px 13px;border-radius:30px;font-size:.82rem;margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399}
+h1{font-size:clamp(2.7rem,6vw,4.7rem);line-height:1.08;letter-spacing:-2px;margin-bottom:18px}
+.gradient{background:linear-gradient(100deg,var(--accent2),#a78bfa 65%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font-size:1.35rem;color:#dce5f6;font-weight:600;margin-bottom:15px}
+.hero p{color:var(--muted);max-width:600px;font-size:1.04rem}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 21px;border-radius:11px;font-weight:700;border:1px solid transparent;transition:.25s}
+.btn-primary{background:linear-gradient(110deg,var(--accent),#6d5dfc);box-shadow:0 10px 30px rgba(139,92,246,.25)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 35px rgba(139,92,246,.4)}
+.btn-outline{border-color:var(--line);color:#e3eafa;background:rgba(255,255,255,.025)}
+.btn-outline:hover{border-color:var(--accent2);color:var(--accent2)}
+.hero-card{background:linear-gradient(145deg,rgba(20,30,51,.95),rgba(16,23,41,.8));border:1px solid var(--line);border-radius:25px;padding:18px;box-shadow:0 25px 80px rgba(0,0,0,.3);transform:rotate(2deg)}
+.hero-card img{width:100%;height:280px;object-fit:cover;border-radius:17px;display:block}
+.card-caption{padding:17px 8px 5px}
+.card-caption strong{display:block;font-size:1.1rem}
+.card-caption span{color:var(--muted);font-size:.9rem}
+section{padding:78px 0}
+.section-head{text-align:center;margin-bottom:38px}
+.kicker{color:var(--accent2);font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.section-head h2{font-size:clamp(2rem,4vw,2.7rem);margin:8px 0 10px}
+.section-head p{color:var(--muted);max-width:650px;margin:auto}
+.about-box{max-width:850px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px;text-align:center}
+.about-box p{color:var(--muted)}
+.skills-grid,.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.info-card{background:var(--panel);border:1px solid var(--line);padding:24px 18px;border-radius:17px;text-align:center;transition:.25s}
+.info-card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.5)}
+.info-icon{font-size:1.8rem;margin-bottom:10px}
+.info-card h3{font-size:1.05rem;margin-bottom:5px}
+.info-card p{font-size:.88rem;color:var(--muted)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.project-card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:19px;transition:.28s}
+.project-card:hover{transform:translateY(-7px);border-color:rgba(139,92,246,.65);box-shadow:0 18px 45px rgba(0,0,0,.24)}
+.project-image{height:225px;position:relative;overflow:hidden;background:#1b2540}
+.project-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.project-card:hover .project-image img{transform:scale(1.06)}
+.project-content{padding:23px}
+.project-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.project-content h3{font-size:1.25rem}
+.tag{font-size:.72rem;color:#b9f5ff;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.2);padding:5px 10px;border-radius:30px}
+.project-content p{color:var(--muted);font-size:.92rem;margin:10px 0 18px}
+.project-link{display:inline-flex;gap:8px;align-items:center;color:#c4b5fd;font-weight:700}
+.project-link:hover{color:var(--accent2)}
+.service-note{margin-top:28px;padding:28px;border-radius:19px;text-align:center;background:linear-gradient(120deg,rgba(139,92,246,.17),rgba(34,211,238,.08));border:1px solid rgba(139,92,246,.3)}
+.service-note h3{font-size:1.35rem;margin-bottom:8px}
+.service-note p{color:var(--muted)}
+.contact-box{max-width:760px;margin:auto;text-align:center;padding:35px;background:var(--panel);border:1px solid var(--line);border-radius:22px}
+.contact-box p{color:var(--muted);margin:8px 0}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.contact-links a:not(.btn){color:#c4b5fd}
+footer{border-top:1px solid var(--line);padding:25px 0;text-align:center;color:var(--muted);font-size:.88rem}
+@media(max-width:800px){
+ .hero-grid{grid-template-columns:1fr;gap:38px}.hero-card{max-width:470px;margin:auto;transform:none}
+ .skills-grid,.services-grid{grid-template-columns:repeat(2,1fr)}
 }
-header{
- background:#111126;
- padding:20px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
+@media(max-width:650px){
+ .navbar{min-height:68px;flex-wrap:wrap;padding:12px 0}
+ .menu-toggle{display:block}
+ nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:0;padding:8px 0 12px}
+ nav.open{display:flex}
+ nav a{width:100%;padding:10px 2px;border-bottom:1px solid var(--line)}
+ .hero{padding:72px 0 55px}.hero-card img{height:220px}
+ section{padding:58px 0}.projects{grid-template-columns:1fr}
+ .project-image{height:200px}.about-box,.contact-box{padding:24px 18px}
 }
-.logo{
- color:#b52aff;
- font-size:25px;
- font-weight:bold;
-}
-nav a{
- color:white;
- text-decoration:none;
- margin:10px;
-}
-nav a:hover{color:#b52aff;}
-
-.hero{
- min-height:520px;
- padding:70px 8%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:30px;
- flex-wrap:wrap;
-}
-.hero h1{font-size:48px;}
-.hero span{color:#b52aff;}
-.hero p{
- color:#ccc;
- line-height:1.8;
- margin:20px 0;
-}
-.hero img{
- width:280px;
- border-radius:20px;
- border:3px solid #9b24ff;
- box-shadow:0 0 30px #9b24ff;
-}
-.btn{
- display:inline-block;
- background:#9400ff;
- color:white;
- padding:14px 25px;
- border-radius:30px;
- text-decoration:none;
- margin-top:15px;
-}
-.btn:hover{background:#bd42ff;}
-
-section{
- padding:65px 8%;
- text-align:center;
-}
-h2{
- color:#bd48ff;
- font-size:32px;
- margin-bottom:25px;
-}
-.about p{
- color:#ccc;
- line-height:1.8;
- max-width:750px;
- margin:auto;
-}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
- gap:20px;
-}
-.card{
- background:#15152c;
- padding:28px 20px;
- border:1px solid #8525d5;
- border-radius:15px;
- transition:.3s;
-}
-.card:hover{
- transform:translateY(-7px);
- box-shadow:0 0 20px #8b00ff;
-}
-.card h3{
- color:#d18aff;
- margin-bottom:12px;
-}
-.card p{color:#ccc;line-height:1.6;}
-
-.gallery-text{
- color:#bbb;
- margin-bottom:30px;
-}
-.gallery{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:22px;
-}
-.gallery-card{
- background:#15152c;
- border:1px solid #9225ff;
- border-radius:15px;
- overflow:hidden;
- transition:.3s;
-}
-.gallery-card:hover{
- transform:translateY(-7px);
- box-shadow:0 0 20px #9b24ff;
-}
-.gallery-card img{
- width:100%;
- height:180px;
- object-fit:cover;
-}
-.gallery-card h3{
- color:#c77bff;
- padding:17px;
-}
-
-.new-service{
- background:#120c25;
- border:2px solid #9b24ff;
- border-radius:20px;
- padding:35px 20px;
- box-shadow:0 0 20px #7200ff;
-}
-.new-service h1{
- color:#c34aff;
- font-size:35px;
- margin:20px 0;
-}
-.new-service h3{
- margin:15px;
- color:#d8aaff;
-}
-.new-service p{
- line-height:1.8;
- color:#ddd;
-}
-
-.contact p{
- margin:18px;
- color:#ddd;
-}
-.contact a{
- color:#d18aff;
- text-decoration:none;
-}
-footer{
- background:#111126;
- padding:25px;
- text-align:center;
- color:#aaa;
-}
-
-@media(max-width:600px){
- header{
-  flex-direction:column;
-  gap:18px;
- }
- nav a{
-  margin:6px;
-  font-size:13px;
- }
- .hero{
-  text-align:center;
-  justify-content:center;
- }
- .hero h1{font-size:36px;}
- .hero img{width:230px;}
- .new-service h1{font-size:27px;}
- section{padding:50px 6%;}
-}
+@media(max-width:420px){.skills-grid,.services-grid{grid-template-columns:1fr 1fr}.info-card{padding:19px 10px}.actions .btn{width:100%}}
 </style>
 </head>
-
 <body>
-
 <header>
- <div class="logo">MASRUL SK</div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#skills">Skills</a>
-  <a href="#gallery">Gallery</a>
-  <a href="#services">Services</a>
-  <a href="#contact">Contact</a>
- </nav>
+ <div class="container navbar">
+  <a class="logo" href="#home">MASRUL <span>SK.</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+   <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+   <a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a>
+  </nav>
+ </div>
 </header>
 
-<!-- HOME -->
-<div class="hero" id="home">
- <div>
-  <h1>Hello, I'm<br><span>Masrul Sk</span></h1>
-  <h3>Web Designer & Developer</h3>
-  <p>
-   I create modern, professional and
-   responsive website designs.
-   I provide clean HTML, CSS and JavaScript code.
-  </p>
-  <a class="btn" href="#contact">Let's Work Together</a>
- </div>
-
- <img
- src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
- alt="Web Development Workspace">
-</div>
-
-<!-- NEW SERVICE -->
-<section>
- <div class="new-service">
-  <h2>🚀 NEW SERVICE</h2>
-  <h1>WEBSITE CODE & DESIGN ONLY</h1>
-  <h3>YOU GET THE DESIGN. YOU OWN THE WEBSITE.</h3>
-  <p>
-   I CREATE MODERN, PROFESSIONAL AND
-   RESPONSIVE WEBSITE DESIGNS.
-   I PROVIDE CLEAN HTML, CSS AND
-   JAVASCRIPT CODE.
-  </p>
-  <h3>NO DOMAIN • NO HOSTING • JUST CODE & DESIGN</h3>
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow"><span class="dot"></span> Web design & development</div>
+   <h1>Hello, I'm<br><span class="gradient">Masrul SK</span></h1>
+   <h2>Web Designer & Developer</h2>
+   <p>I create modern, clean and responsive website designs using HTML, CSS and JavaScript. Explore my demo projects and see what I can build for your business.</p>
+   <div class="actions">
+    <a class="btn btn-primary" href="#projects">Explore My Projects ↗</a>
+    <a class="btn btn-outline" href="#contact">Contact Me</a>
+   </div>
+  </div>
+  <div class="hero-card">
+   <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000" alt="Web developer workspace">
+   <div class="card-caption"><strong>Ideas into websites.</strong><span>Design • Build • Responsive</span></div>
+  </div>
  </div>
 </section>
 
-<!-- ABOUT -->
-<section class="about" id="about">
- <h2>About Me</h2>
- <p>
-  Hello! I'm Masrul Sk.
-  I'm a beginner Web Designer and Developer.
-  I create modern, creative and responsive
-  websites using HTML, CSS and JavaScript.
-  My goal is to provide clean code
-  and beautiful website designs.
- </p>
+<section id="about">
+ <div class="container">
+  <div class="section-head"><span class="kicker">A little introduction</span><h2>About Me</h2></div>
+  <div class="about-box">
+   <p>Hello! I'm Masrul SK, a beginner Web Designer and Developer. I enjoy creating modern, creative and responsive websites with HTML, CSS and JavaScript. My focus is clean code, clear layouts and user-friendly designs that work across mobile and desktop screens.</p>
+  </div>
+ </div>
 </section>
 
-<!-- SKILLS -->
 <section id="skills">
- <h2>My Skills</h2>
- <div class="cards">
-  <div class="card">
-   <h3>HTML</h3>
-   <p>Website Structure</p>
-  </div>
-  <div class="card">
-   <h3>CSS</h3>
-   <p>Creative Website Styling</p>
-  </div>
-  <div class="card">
-   <h3>JavaScript</h3>
-   <p>Website Interaction</p>
-  </div>
-  <div class="card">
-   <h3>Responsive Design</h3>
-   <p>Mobile Friendly Layout</p>
+ <div class="container">
+  <div class="section-head"><span class="kicker">What I work with</span><h2>My Skills</h2><p>The tools and skills I use to create website projects.</p></div>
+  <div class="skills-grid">
+   <div class="info-card"><div class="info-icon">⌨️</div><h3>HTML</h3><p>Website structure</p></div>
+   <div class="info-card"><div class="info-icon">🎨</div><h3>CSS</h3><p>Layout and styling</p></div>
+   <div class="info-card"><div class="info-icon">⚡</div><h3>JavaScript</h3><p>Website interactions</p></div>
+   <div class="info-card"><div class="info-icon">📱</div><h3>Responsive Design</h3><p>Mobile-friendly layouts</p></div>
   </div>
  </div>
 </section>
 
-<!-- GALLERY -->
-<section id="gallery">
- <h2>My Web Development Gallery</h2>
- <p class="gallery-text">
-  Explore My Coding & Web Design Projects
- </p>
-
- <div class="gallery">
-
-  <div class="gallery-card">
-   <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" alt="Web Development">
-   <h3>Web Development</h3>
+<section id="projects">
+ <div class="container">
+  <div class="section-head"><span class="kicker">Selected work</span><h2>My Demo Projects</h2><p>Explore these sample websites. Select “View Live Demo” to open each project.</p></div>
+  <div class="projects">
+   <article class="project-card">
+    <div class="project-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000" alt="Modern dream home"></div>
+    <div class="project-content"><div class="project-top"><h3>Find Your Dream Home</h3><span class="tag">Real Estate</span></div><p>A real estate website concept for presenting homes and property listings.</p><a class="project-link" href="https://masrulskmasrulsk-svg.github.io/Find-Your-Dream-Home/" target="_blank" rel="noopener noreferrer">View Live Demo ↗</a></div>
+   </article>
+   <article class="project-card">
+    <div class="project-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000" alt="Furniture and wooden interior"></div>
+    <div class="project-content"><div class="project-top"><h3>Royal Timber &amp; Furniture</h3><span class="tag">Furniture</span></div><p>A furniture business website concept showcasing wooden furniture and products.</p><a class="project-link" href="https://masrulskmasrulsk-svg.github.io/Royal-Timber_Furniture/" target="_blank" rel="noopener noreferrer">View Live Demo ↗</a></div>
+   </article>
+   <article class="project-card">
+    <div class="project-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000" alt="Fashion clothing collection"></div>
+    <div class="project-content"><div class="project-top"><h3>UrbanWear</h3><span class="tag">Fashion Store</span></div><p>A modern fashion store concept with a clean, stylish shopping presentation.</p><a class="project-link" href="https://masrulskmasrulsk-svg.github.io/UrbanWear/" target="_blank" rel="noopener noreferrer">View Live Demo ↗</a></div>
+   </article>
+   <article class="project-card">
+    <div class="project-image"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000" alt="Restaurant dining area"></div>
+    <div class="project-content"><div class="project-top"><h3>Royal Taste Restaurant</h3><span class="tag">Restaurant</span></div><p>A restaurant website concept for introducing the dining experience and menu.</p><a class="project-link" href="https://masrulskmasrulsk-svg.github.io/royal-taste-restaurant-/" target="_blank" rel="noopener noreferrer">View Live Demo ↗</a></div>
+   </article>
   </div>
-
-  <div class="gallery-card">
-   <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600" alt="Programming">
-   <h3>Programming & Coding</h3>
-  </div>
-
-  <div class="gallery-card">
-   <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600" alt="Code Editor">
-   <h3>HTML & CSS Design</h3>
-  </div>
-
-  <div class="gallery-card">
-   <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600" alt="Technology">
-   <h3>Creative Projects</h3>
-  </div>
-
-  <div class="gallery-card">
-   <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Workspace">
-   <h3>Developer Workspace</h3>
-  </div>
-
  </div>
 </section>
 
-<!-- SERVICES -->
 <section id="services">
- <h2>My Services</h2>
- <div class="cards">
-  <div class="card">
-   <h3>Website Design</h3>
-   <p>Modern and Professional Design</p>
+ <div class="container">
+  <div class="section-head"><span class="kicker">How I can help</span><h2>My Services</h2><p>Website design and front-end development services.</p></div>
+  <div class="services-grid">
+   <div class="info-card"><div class="info-icon">🖥️</div><h3>Website Design</h3><p>Modern and professional layouts</p></div>
+   <div class="info-card"><div class="info-icon">💻</div><h3>HTML &amp; CSS</h3><p>Clean, organized front-end code</p></div>
+   <div class="info-card"><div class="info-icon">🚀</div><h3>Landing Pages</h3><p>Focused pages for businesses</p></div>
+   <div class="info-card"><div class="info-icon">📲</div><h3>Responsive Websites</h3><p>Layouts for mobile and desktop</p></div>
   </div>
-  <div class="card">
-   <h3>HTML & CSS Code</h3>
-   <p>Clean and Organized Code</p>
-  </div>
-  <div class="card">
-   <h3>Landing Page</h3>
-   <p>Creative Business Landing Page</p>
-  </div>
-  <div class="card">
-   <h3>Responsive Website</h3>
-   <p>Mobile Friendly Website Design</p>
-  </div>
+  <div class="service-note"><h3>Website Code &amp; Design</h3><p>You get the website design and code. Domain and hosting are not included in this service.</p></div>
  </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact" class="contact">
- <h2>Contact Me</h2>
-
- <p>WhatsApp: 8617623737</p>
- <p>Email:
-  <a href="mailto:masrulskmasrulsk@gmail.com">
-   masrulskmasrulsk@gmail.com
-  </a>
- </p>
-
- <a class="btn"
- href="https://wa.me/918617627373"
- target="_blank">
- Contact on WhatsApp
- </a>
+<section id="contact">
+ <div class="container">
+  <div class="section-head"><span class="kicker">Let's connect</span><h2>Contact Me</h2><p>Have a website idea? Get in touch to discuss your project.</p></div>
+  <div class="contact-box">
+   <p>WhatsApp: <a href="https://wa.me/918617627373">+91 86176 27373</a></p>
+   <p>Email: <a href="mailto:masrulskmasrulsk@gmail.com">masrulskmasrulsk@gmail.com</a></p>
+   <div class="contact-links">
+    <a class="btn btn-primary" href="https://wa.me/918617627373" target="_blank" rel="noopener noreferrer">Message on WhatsApp ↗</a>
+    <a class="btn btn-outline" href="mailto:masrulskmasrulsk@gmail.com">Send an Email</a>
+   </div>
+  </div>
+ </div>
 </section>
-
-<footer>
- <p>© 2026 Masrul Sk | Web Designer & Developer</p>
- <p>Build | Design | Grow</p>
-</footer>
-
+</main>
+<footer><div class="container"><p>© 2026 Masrul SK | Web Designer &amp; Developer</p><p>Build • Design • Grow</p></div></footer>
+<script>
+const menuToggle=document.getElementById('menuToggle');
+const mainNav=document.getElementById('mainNav');
+menuToggle.addEventListener('click',()=>{
+ const isOpen=mainNav.classList.toggle('open');
+ menuToggle.setAttribute('aria-expanded',String(isOpen));
+ menuToggle.textContent=isOpen?'✕':'☰';
+});
+mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+ mainNav.classList.remove('open');
+ menuToggle.setAttribute('aria-expanded','false');
+ menuToggle.textContent='☰';
+}));
+</script>
 </body>
-  </html>
-  
+ </html>
+ 
